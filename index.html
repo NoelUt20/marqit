@@ -187,7 +187,7 @@ document.getElementById('wl-form').addEventListener('submit', function (e) {
     var p = clamp(y / 700);
     if (stage) {
       var sp = clamp(-stage.getBoundingClientRect().top / h);
-      var fade = Math.min(1, sp / 0.75), rise = Math.min(1, sp / 0.7), ease = 1 - Math.pow(1 - rise, 3);
+      var fade = Math.min(1, sp / 0.55), rise = Math.min(1, sp / 0.7), ease = 1 - Math.pow(1 - rise, 3);
       heroEl.style.opacity = 1 - fade; heroEl.style.transform = 'scale(' + (1 - 0.14 * fade) + ')';
       stEl.style.opacity = ease; stEl.style.transform = 'translateY(' + ((1 - ease) * 0.42 * h) + 'px)';
     }

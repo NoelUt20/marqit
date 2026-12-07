@@ -71,7 +71,7 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 </div>
 </header>
 
-<section id="overview" style="padding: 240px 24px; display: flex; justify-content: center">
+<section id="overview" style="min-height: 100vh; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: center">
 <p style="margin: 0; max-width: 980px; text-align: center; font-size: clamp(32px, 4.6vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1">Paper is still the best way to read. <span style="color: #6E6E73">It was never a good way to remember.</span></p>
 </section>
 
@@ -182,8 +182,8 @@ document.getElementById('wl-form').addEventListener('submit', function (e) {
     if (pen) pen.style.transform = 'translate(' + (-150 * p) + 'px,' + (170 * p) + 'px) rotate(' + (-48 * p) + 'deg) scale(' + (1 - 0.12 * p) + ')';
     if (hero) { r = hero.getBoundingClientRect(); var a = clamp(-r.top / (r.height * 0.8)); hero.style.opacity = 1 - a; hero.style.transform = 'scale(' + (1 - 0.04 * a) + ') translateY(' + (-40 * a) + 'px)'; }
     if (st) { r = st.getBoundingClientRect(); var mid = r.top + r.height / 2; var d = (mid - h / 2) / (h / 2);
-      var o = clamp(1 - Math.abs(d) * 1.3); st.style.opacity = o; st.style.transform = 'translateY(' + (d * 70) + 'px)'; }
-    if (shop) { r = shop.getBoundingClientRect(); var q = clamp((h - r.top) / (h * 0.6)); shop.style.opacity = q; shop.style.transform = 'translateY(' + (80 * (1 - q)) + 'px)'; }
+      var o = clamp(1 - Math.abs(d) * 1.6); st.style.opacity = o; st.style.transform = 'translateY(' + (d * 70) + 'px)'; }
+    if (shop) { r = shop.getBoundingClientRect(); var q = clamp((h * 0.95 - r.top) / (h * 0.45)); shop.style.opacity = q; shop.style.transform = 'translateY(' + (80 * (1 - q)) + 'px)'; }
   }
   window.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
   window.addEventListener('resize', tick);

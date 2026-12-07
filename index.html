@@ -15,13 +15,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#000}
 a{color:#E0A500;text-decoration:none}a:hover{color:#F5C542}
 input::placeholder{color:#6B6B70}
-@keyframes mq-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq-track{animation:mq-scroll 45s linear infinite}
-.mq-marquee:hover .mq-track{animation-play-state:paused}
 .mq-pen-in{animation:mq-in 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes mq-in{from{opacity:0;transform:translateX(140px) rotate(14deg)}to{opacity:1;transform:none}}
-.mq-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-@media (prefers-reduced-motion:reduce){.mq-track,.mq-pen-in{animation:none}.mq-marquee{overflow-x:auto}}
+@keyframes mq-slide{from{opacity:0;transform:translateX(260px)}to{opacity:1;transform:none}}
+.mq-card{animation:mq-slide 1s cubic-bezier(.2,.7,.2,1) both}
+.mq-card:nth-child(2){animation-delay:.12s}.mq-card:nth-child(3){animation-delay:.24s}
+@supports (animation-timeline: view()){.mq-card,.mq-card:nth-child(2),.mq-card:nth-child(3){animation:mq-slide linear both;animation-timeline:view();animation-range:entry 0% cover 45%;animation-delay:0s}}
+@media (prefers-reduced-motion:reduce){.mq-card,.mq-pen-in{animation:none}}
 img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -73,9 +73,9 @@ img{max-width:100%}
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">The MarqIt family.</h2>
 <a href="products.html" style="font-size: 17px">See all products ›</a>
 </div>
-<div class="mq-marquee" style="overflow: hidden; width: 100%">
-<div class="mq-track" style="display: flex; gap: 20px; width: max-content; padding: 0 10px">
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div class="mq-row" style="overflow-x: auto; width: 100%">
+<div style="display: flex; gap: 20px; width: max-content; margin: 0 auto; padding: 0 24px 8px">
+<div class="mq-card" style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 240px; background: #000000; overflow: hidden"><img src="images/hero.jpg" alt="MarqIt Pen" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
 <div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">MarqIt Pen</h3>
@@ -86,7 +86,7 @@ img{max-width:100%}
 </div>
 </div>
 </div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div class="mq-card" style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Tip Pack" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Tip Pack</h3>
@@ -97,106 +97,7 @@ img{max-width:100%}
 </div>
 </div>
 </div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Yellow Refill" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Yellow Refill</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Three chisel tips in the classic colour.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #000000; overflow: hidden"><img src="images/hero.jpg" alt="MarqIt Pen" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">MarqIt Pen</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Matte black. Real ink. Camera inside.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Tip Pack" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Tip Pack</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Yellow, pink, green and blue.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Yellow Refill" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Yellow Refill</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Three chisel tips in the classic colour.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #000000; overflow: hidden"><img src="images/hero.jpg" alt="MarqIt Pen" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">MarqIt Pen</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Matte black. Real ink. Camera inside.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Tip Pack" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Tip Pack</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Yellow, pink, green and blue.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Yellow Refill" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Yellow Refill</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Three chisel tips in the classic colour.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #000000; overflow: hidden"><img src="images/hero.jpg" alt="MarqIt Pen" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">MarqIt Pen</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Matte black. Real ink. Camera inside.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Tip Pack" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Tip Pack</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Yellow, pink, green and blue.</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px">
-<span style="font-size: 15px; color: #6E6E73">[PRICE]</span>
-<button type="button" disabled style="height: 40px; padding: 0 18px; border-radius: 980px; border: 1px solid #3A3A3C; background: transparent; color: #A1A1A6; font-size: 14px; font-weight: 500; font-family: inherit; cursor: not-allowed">Coming soon</button>
-</div>
-</div>
-</div>
-<div style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div class="mq-card" style="flex: 0 0 300px; width: 300px; background: #0E0E10; border: 1px solid #1D1D1F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 240px; background: #FFFFFF; overflow: hidden"><img src="images/tips.jpg" alt="Yellow Refill" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <h3 style="margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em">Yellow Refill</h3>

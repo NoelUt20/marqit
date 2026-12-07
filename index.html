@@ -25,7 +25,11 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 .mq-card{animation:mq-slide 1s cubic-bezier(.2,.7,.2,1) both}
 .mq-card:nth-child(2){animation-delay:.12s}.mq-card:nth-child(3){animation-delay:.24s}
 @supports (animation-timeline: view()){.mq-card,.mq-card:nth-child(2),.mq-card:nth-child(3){animation:mq-slide linear both;animation-timeline:view();animation-range:entry 0% cover 45%;animation-delay:0s}}
-@media (prefers-reduced-motion:reduce){.mq-card,.mq-pen-in{animation:none}}
+@keyframes mq-hero-out{to{opacity:0;transform:scale(.96) translateY(-40px)}}
+@keyframes mq-statement{0%{opacity:0;transform:translateY(80px)}35%{opacity:1;transform:none}65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes mq-shop-in{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){#top>div{animation:mq-hero-out linear both;animation-timeline:view();animation-range:exit 0% exit 90%}#overview>p{animation:mq-statement linear both;animation-timeline:view();animation-range:cover 0% cover 100%}#shop>div:first-child{animation:mq-shop-in linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}
+@media (prefers-reduced-motion:reduce){.mq-card,.mq-pen-in,#top>div,#overview>p,#shop>div:first-child{animation:none !important}}
 img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -68,11 +72,11 @@ img{max-width:100%}
 </div>
 </header>
 
-<section id="overview" style="padding: 140px 24px; display: flex; justify-content: center">
+<section id="overview" style="padding: 240px 24px; display: flex; justify-content: center">
 <p style="margin: 0; max-width: 980px; text-align: center; font-size: clamp(32px, 4.6vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1">Paper is still the best way to read. <span style="color: #6E6E73">It was never a good way to remember.</span></p>
 </section>
 
-<section style="padding: 0 0 140px; display: flex; flex-direction: column; gap: 32px">
+<section id="shop" style="padding: 0 0 140px; display: flex; flex-direction: column; gap: 32px">
 <div style="max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Shop Marqit</h2>
 <a href="products.html" style="font-size: 17px">See all products ›</a>
@@ -209,6 +213,25 @@ document.getElementById('wl-form').addEventListener('submit', function (e) {
   }
   window.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
   update();
+})();
+</script>
+<script>
+(function () {
+  if ((window.CSS && CSS.supports('animation-timeline: view()')) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('#top>div'), st = document.querySelector('#overview>p'), shop = document.querySelector('#shop>div');
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function tick() {
+    var h = window.innerHeight;
+    var r = hero.getBoundingClientRect(); var p = clamp(-r.top / (r.height * 0.9));
+    hero.style.opacity = 1 - p; hero.style.transform = 'scale(' + (1 - 0.04 * p) + ') translateY(' + (-40 * p) + 'px)';
+    r = st.parentNode.getBoundingClientRect(); var c = clamp((h - r.top) / (h + r.height)); var o, y;
+    if (c < 0.35) { o = c / 0.35; y = 80 * (1 - o); } else if (c > 0.65) { o = (1 - c) / 0.35; y = -60 * (1 - o); } else { o = 1; y = 0; }
+    st.style.opacity = o; st.style.transform = 'translateY(' + y + 'px)';
+    r = shop.getBoundingClientRect(); var q = clamp((h - r.top) / (h * 0.5));
+    shop.style.opacity = q; shop.style.transform = 'translateY(' + (80 * (1 - q)) + 'px)';
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
+  tick();
 })();
 </script>
 </body>

@@ -6,7 +6,7 @@
 <title>MarqIt – Overview</title>
 <meta name="description" content="MarqIt is a real-ink highlighter with a camera inside. Every line you mark lands in your notes: sorted, sourced and searchable.">
 <meta property="og:title" content="MarqIt – Overview">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:image" content="images/hero-white.jpg">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
@@ -14,9 +14,10 @@
 html{scroll-behavior:smooth}
 img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-body{margin:0;background:#000}
-a{color:#E0A500;text-decoration:none}a:hover{color:#F5C542}
-input::placeholder{color:#6B6B70}
+body{margin:0;background:#FFFFFF}
+a{color:#8A6500;text-decoration:none}a:hover{color:#5C4300}
+input::placeholder{color:#8E8E93}
+@media (max-width:640px){.mq-sm-hide{display:none !important}#top img{height:440px !important}}
 a:not([style*="background"]):not([style*="border"]):not([aria-label]){position:relative;z-index:0;transition:color .25s}
 a:not([style*="background"]):not([style*="border"]):not([aria-label])::before{content:"";position:absolute;left:-5px;right:-5px;top:2%;bottom:-8%;background:url(images/highlight.svg) center/100% 100% no-repeat;z-index:-1;clip-path:inset(0 100% 0 0);transform:rotate(-1.4deg) skewX(-6deg);transition:clip-path .45s cubic-bezier(.3,.6,.2,1);pointer-events:none}
 a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover{color:#0A0A0A !important}
@@ -29,7 +30,7 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 </style>
 </head>
 <body>
-<div style="background: #000; color: #F5F5F7; font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div style="background: #FFFFFF; color: #1D1D1F; font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
 <nav style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1D1D1F">
 <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #F5F5F7" aria-label="MarqIt home">
@@ -37,27 +38,27 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em">marqit</span>
 </a>
 <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 13px; padding: 8px 0">
-<a href="overview.html" style="color: #F5F5F7">Overview</a>
-<a href="tips.html" style="color: #A1A1A6">Tips</a>
-<a href="specs.html" style="color: #A1A1A6">Specs</a>
-<a href="download.html" style="border: 1px solid #48484A; color: #F5F5F7; padding: 7px 15px; border-radius: 980px; font-weight: 500">Download the Marqit extension</a>
+<a class="mq-sm-hide" href="overview.html" style="color: #F5F5F7">Overview</a>
+<a class="mq-sm-hide" href="tips.html" style="color: #A1A1A6">Tips</a>
+<a class="mq-sm-hide" href="specs.html" style="color: #A1A1A6">Specs</a>
+<a class="mq-sm-hide" href="download.html" style="border: 1px solid #48484A; color: #F5F5F7; padding: 7px 15px; border-radius: 980px; font-weight: 500">Download the Marqit extension</a>
 <a href="waitlist.html" style="background: #F5F5F7; color: #000; padding: 8px 16px; border-radius: 980px; font-weight: 500">Join the waitlist</a>
 </div>
 </div>
 </nav>
 <header style="padding: 120px 24px 80px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<p style="margin: 0; font-size: 14px; font-weight: 500; color: #E0A500">Overview</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">Overview</p>
 <h1 style="margin: 0; font-size: clamp(40px, 5vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02">Highlight once. Remember everything.</h1>
-<p style="margin: 0; max-width: 620px; font-size: 21px; font-weight: 300; line-height: 1.5; color: #A1A1A6">MarqIt looks and feels like the highlighter you already own. The difference is what happens after you lift the tip.</p>
+<p style="margin: 0; max-width: 620px; font-size: 21px; font-weight: 300; line-height: 1.5; color: #6E6E73">MarqIt looks and feels like the highlighter you already own. The difference is what happens after you lift the tip.</p>
 </div>
 </header>
 <section style="max-width: 1168px; margin: 0 auto; padding: 0 24px 120px">
-<div style="background: #0E0E10; border-radius: 32px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="background: #F5F5F7; border-radius: 32px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
 <div style="flex: 1 1 340px; padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 18px; box-sizing: border-box">
-<p style="margin: 0; font-size: 14px; font-weight: 500; color: #E0A500">Capture</p>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">Capture</p>
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">It sees what you mark.</h2>
-<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">A tiny camera sits behind the tip and reads only the ink you lay down. Not the page. Not the margins. Just the words that mattered to you.</p>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">A tiny camera sits behind the tip and reads only the ink you lay down. Not the page. Not the margins. Just the words that mattered to you.</p>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; aspect-ratio: 3 / 2"><img src="images/macro.jpg" alt="The MarqIt tip at the end of a yellow highlight on printed text" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
@@ -66,39 +67,39 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 <div style="display: flex; flex-direction: column; gap: 56px">
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Mark. Sync. Recall.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2C2C2E; padding-top: 24px">
-<span style="font-size: 14px; color: #E0A500; font-weight: 500">01</span>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #D2D2D7; padding-top: 24px">
+<span style="font-size: 14px; color: #8A6500; font-weight: 500">01</span>
 <h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.02em">Mark</h3>
-<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">Highlight the way you always have. Books, articles, case law, printouts.</p>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Highlight the way you always have. Books, articles, case law, printouts.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2C2C2E; padding-top: 24px">
-<span style="font-size: 14px; color: #E0A500; font-weight: 500">02</span>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #D2D2D7; padding-top: 24px">
+<span style="font-size: 14px; color: #8A6500; font-weight: 500">02</span>
 <h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.02em">Sync</h3>
-<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">MarqIt sends every line to your computer, with the page it came from.</p>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">MarqIt sends every line to your computer, with the page it came from.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2C2C2E; padding-top: 24px">
-<span style="font-size: 14px; color: #E0A500; font-weight: 500">03</span>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #D2D2D7; padding-top: 24px">
+<span style="font-size: 14px; color: #8A6500; font-weight: 500">03</span>
 <h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.02em">Recall</h3>
-<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">Search everything you have ever marked. Summarise it. Turn it into flashcards.</p>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Search everything you have ever marked. Summarise it. Turn it into flashcards.</p>
 </div>
 </div>
 </div>
 </section>
 <section style="max-width: 1168px; margin: 0 auto; padding: 0 24px 140px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div style="background: #0E0E10; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Real ink.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">Feels and marks like a normal highlighter. No screen. No stylus. Nothing new to learn.</p></div>
-<div style="background: #0E0E10; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Captured instantly.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">Each line syncs to your computer over Bluetooth the moment you lift the tip.</p></div>
-<div style="background: #0E0E10; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Filed for you.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">The MarqIt extension finds the source, tags the topic and builds your notes while you read.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Real ink.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Feels and marks like a normal highlighter. No screen. No stylus. Nothing new to learn.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Captured instantly.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Each line syncs to your computer over Bluetooth the moment you lift the tip.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">Filed for you.</h3><p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">The MarqIt extension finds the source, tags the topic and builds your notes while you read.</p></div>
 </div>
 </section>
-<section style="border-top: 1px solid #1D1D1F; padding: 120px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<section style="border-top: 1px solid #E5E5EA; padding: 120px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Be first to MarqIt.</h2>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center">
 <a href="waitlist.html" style="background: #E0A500; color: #000; padding: 12px 22px; border-radius: 980px; font-size: 16px; font-weight: 500">Join the waitlist</a>
 <a href="products.html" style="font-size: 16px">See all products ›</a>
 </div>
 </section>
-<footer style="border-top: 1px solid #1D1D1F; padding: 32px 24px 48px">
+<footer style="border-top: 1px solid #E5E5EA; padding: 32px 24px 48px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6E73">
 <span>© 2026 MarqIt. Designed in Uppsala.</span>
 <div style="display: flex; gap: 24px; flex-wrap: wrap">

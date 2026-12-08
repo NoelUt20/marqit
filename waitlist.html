@@ -6,7 +6,7 @@
 <title>MarqIt – Join the waitlist</title>
 <meta name="description" content="MarqIt is a real-ink highlighter with a camera inside. Every line you mark lands in your notes: sorted, sourced and searchable.">
 <meta property="og:title" content="MarqIt – Join the waitlist">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:image" content="images/hero-white.jpg">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
@@ -14,9 +14,10 @@
 html{scroll-behavior:smooth}
 img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-body{margin:0;background:#000}
-a{color:#E0A500;text-decoration:none}a:hover{color:#F5C542}
-input::placeholder{color:#6B6B70}
+body{margin:0;background:#FFFFFF}
+a{color:#8A6500;text-decoration:none}a:hover{color:#5C4300}
+input::placeholder{color:#8E8E93}
+@media (max-width:640px){.mq-sm-hide{display:none !important}#top img{height:440px !important}}
 a:not([style*="background"]):not([style*="border"]):not([aria-label]){position:relative;z-index:0;transition:color .25s}
 a:not([style*="background"]):not([style*="border"]):not([aria-label])::before{content:"";position:absolute;left:-5px;right:-5px;top:2%;bottom:-8%;background:url(images/highlight.svg) center/100% 100% no-repeat;z-index:-1;clip-path:inset(0 100% 0 0);transform:rotate(-1.4deg) skewX(-6deg);transition:clip-path .45s cubic-bezier(.3,.6,.2,1);pointer-events:none}
 a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover{color:#0A0A0A !important}
@@ -29,7 +30,7 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 </style>
 </head>
 <body>
-<div style="background: #000; color: #F5F5F7; font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div style="background: #FFFFFF; color: #1D1D1F; font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
 <nav style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1D1D1F">
 <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #F5F5F7" aria-label="MarqIt home">
@@ -37,30 +38,30 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 <span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em">marqit</span>
 </a>
 <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 13px; padding: 8px 0">
-<a href="overview.html" style="color: #A1A1A6">Overview</a>
-<a href="tips.html" style="color: #A1A1A6">Tips</a>
-<a href="specs.html" style="color: #A1A1A6">Specs</a>
-<a href="download.html" style="border: 1px solid #48484A; color: #F5F5F7; padding: 7px 15px; border-radius: 980px; font-weight: 500">Download the Marqit extension</a>
+<a class="mq-sm-hide" href="overview.html" style="color: #A1A1A6">Overview</a>
+<a class="mq-sm-hide" href="tips.html" style="color: #A1A1A6">Tips</a>
+<a class="mq-sm-hide" href="specs.html" style="color: #A1A1A6">Specs</a>
+<a class="mq-sm-hide" href="download.html" style="border: 1px solid #48484A; color: #F5F5F7; padding: 7px 15px; border-radius: 980px; font-weight: 500">Download the Marqit extension</a>
 <a href="waitlist.html" style="background: #F5F5F7; color: #000; padding: 8px 16px; border-radius: 980px; font-weight: 500">Join the waitlist</a>
 </div>
 </div>
 </nav>
 <section style="padding: 140px 24px 160px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
 <h1 style="margin: 0; font-size: clamp(40px, 5vw, 72px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02">Be first to MarqIt.</h1>
-<p style="margin: 0; max-width: 520px; font-size: 19px; font-weight: 300; line-height: 1.55; color: #A1A1A6">The first batch goes to the waitlist. One email when it's ready. Nothing else.</p>
+<p style="margin: 0; max-width: 520px; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">The first batch goes to the waitlist. One email when it's ready. Nothing else.</p>
 <form id="wl-form" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; width: 100%; max-width: 520px">
 <label for="email" class="sr-only">Email address</label>
-<input id="email" type="email" required placeholder="you@university.se" style="flex: 1 1 260px; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 22px; border-radius: 980px; border: 1px solid #2C2C2E; background: #101012; color: #F5F5F7; font-size: 17px; font-family: inherit">
+<input id="email" type="email" required placeholder="you@university.se" style="flex: 1 1 260px; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 22px; border-radius: 980px; border: 1px solid #D2D2D7; background: #FFFFFF; color: #1D1D1F; font-size: 17px; font-family: inherit">
 <button type="submit" style="height: 52px; padding: 0 26px; border-radius: 980px; border: 0; background: #E0A500; color: #000; font-size: 17px; font-weight: 500; font-family: inherit; cursor: pointer">Join the waitlist</button>
 </form>
-<p id="wl-done" hidden style="margin: 12px 0 0; font-size: 19px; color: #F5F5F7">You're on the list. We'll be in touch.</p>
+<p id="wl-done" hidden style="margin: 12px 0 0; font-size: 19px; color: #1D1D1F">You're on the list. We'll be in touch.</p>
 </section>
 <section style="max-width: 1168px; margin: 0 auto; padding: 0 24px 140px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px"><div style="background: #0E0E10; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">First in line.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Waitlist members get the first chance to order.</p></div>
-<div style="background: #0E0E10; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">No spam.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #A1A1A6">One email when MarqIt is ready to order.</p></div>
-<div style="background: #0E0E10; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">Leave anytime.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #A1A1A6">Every email has a one-click unsubscribe.</p></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px"><div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">First in line.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #6E6E73">Waitlist members get the first chance to order.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">No spam.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #6E6E73">One email when MarqIt is ready to order.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500">Leave anytime.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: #6E6E73">Every email has a one-click unsubscribe.</p></div></div>
 </section>
-<footer style="border-top: 1px solid #1D1D1F; padding: 32px 24px 48px">
+<footer style="border-top: 1px solid #E5E5EA; padding: 32px 24px 48px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6E73">
 <span>© 2026 MarqIt. Designed in Uppsala.</span>
 <div style="display: flex; gap: 24px; flex-wrap: wrap">

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarqIt – MarqIt Pen</title>
+<meta name="description" content="MarqIt is a real-ink highlighter with a camera inside. Every line you mark lands in your notes: sorted, sourced and searchable.">
+<meta property="og:title" content="MarqIt – MarqIt Pen">
+<meta property="og:image" content="images/hero-white.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body{margin:0;background:#FFFFFF}
+a{color:#8A6500;text-decoration:none}a:hover{color:#5C4300}
+nav{background:#000 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+a[style*="border-radius: 980px"],button[style*="border-radius: 980px"]{position:relative;z-index:0;overflow:hidden}
+a[style*="border-radius: 980px"]::before,button[style*="border-radius: 980px"]::before{content:"";position:absolute;left:10px;right:10px;top:20%;bottom:20%;background:url(images/highlight.svg) center/100% 100% no-repeat;z-index:-1;clip-path:inset(0 100% 0 0);transform:rotate(-1.4deg) skewX(-6deg);transition:clip-path .45s cubic-bezier(.3,.6,.2,1);pointer-events:none}
+a[style*="border-radius: 980px"]:hover::before,button[style*="border-radius: 980px"]:hover::before{clip-path:inset(0 0 0 0)}
+a[style*="border-radius: 980px"]:hover,button[style*="border-radius: 980px"]:hover{color:#0A0A0A !important}
+a[style*="background: #E0A500"]::before{mix-blend-mode:multiply;filter:saturate(1.6) brightness(.85)}
+input::placeholder{color:#8E8E93}
+@media (max-width:640px){.mq-sm-hide{display:none !important}#top img{height:440px !important}}
+a:not([style*="background"]):not([style*="border"]):not([aria-label]){position:relative;z-index:0;transition:color .25s}
+a:not([style*="background"]):not([style*="border"]):not([aria-label])::before{content:"";position:absolute;left:-5px;right:-5px;top:2%;bottom:-8%;background:url(images/highlight.svg) center/100% 100% no-repeat;z-index:-1;clip-path:inset(0 100% 0 0);transform:rotate(-1.4deg) skewX(-6deg);transition:clip-path .45s cubic-bezier(.3,.6,.2,1);pointer-events:none}
+a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover{color:#0A0A0A !important}
+a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::before{clip-path:inset(0 0 0 0)}
+@keyframes mq-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-track{animation:mq-scroll 45s linear infinite}
+.mq-marquee:hover .mq-track{animation-play-state:paused}
+.mq-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq-marquee{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div style="background: #FFFFFF; color: #1D1D1F; font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<nav style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1D1D1F">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #F5F5F7" aria-label="MarqIt home">
+<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="#F5F5F7" stroke-width="4"></path><polygon points="10,28 64,28 59,37 5,37" fill="#E0A500"></polygon></svg>
+<span style="font-size: 19px; font-weight: 400; letter-spacing: -0.02em">marqit</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 13px; padding: 8px 0">
+<a class="mq-sm-hide" href="overview.html" style="color: #A1A1A6">Overview</a>
+<a class="mq-sm-hide" href="tips.html" style="color: #A1A1A6">Tips</a>
+<a class="mq-sm-hide" href="specs.html" style="color: #A1A1A6">Specs</a>
+<a class="mq-sm-hide" href="download.html" style="border: 1px solid #48484A; color: #F5F5F7; padding: 7px 15px; border-radius: 980px; font-weight: 500">Download the Marqit extension</a>
+<a href="waitlist.html" style="background: #F5F5F7; color: #000; padding: 8px 16px; border-radius: 980px; font-weight: 500">Join the waitlist</a>
+</div>
+</div>
+</nav>
+<header id="pen-top" style="padding: clamp(56px, 8vw, 96px) 20px 40px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 360px; max-width: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">MarqIt Pen</p>
+<h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02">The highlighter that remembers.</h1>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Matte black, real ink and a camera inside. Mark a line on paper and it lands in your notes, sorted and sourced.</p>
+<p style="margin: 0; font-size: 21px; font-weight: 500">[PRICE]</p>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px">
+<button type="button" disabled style="height: 46px; padding: 0 24px; border-radius: 980px; border: 1px solid #D2D2D7; background: transparent; color: #6E6E73; font-size: 16px; font-weight: 500; font-family: inherit; cursor: default">Coming soon</button>
+<a href="waitlist.html" style="background: #E0A500; color: #000; padding: 13px 24px; border-radius: 980px; font-size: 16px; font-weight: 500">Join the waitlist</a>
+</div>
+</div>
+<div style="flex: 0 1 380px; display: flex; justify-content: center">
+<img src="images/hero-white.jpg" alt="The MarqIt Pen standing on its end, tip up" style="height: 620px; width: auto; max-width: 100%; object-fit: contain; display: block">
+</div>
+</div>
+</header>
+
+<section style="max-width: 1168px; margin: 0 auto; padding: 40px 20px 20px">
+<div style="background: #F5F5F7; border-radius: 32px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 1 1 320px; padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; gap: 16px; box-sizing: border-box">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">Capture</p>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">It sees what you mark.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">A tiny camera sits behind the tip and reads only the ink you lay down. Not the page. Not the margins. Just the words that mattered to you.</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; aspect-ratio: 3 / 2"><img src="images/macro.jpg" alt="The MarqIt tip at the end of a yellow highlight on printed text" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+</section>
+
+<section style="max-width: 1168px; margin: 0 auto; padding: 100px 20px 20px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Everything you need. Nothing you don’t.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Real ink.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">A chisel tip that marks like any highlighter. Nothing to learn.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Camera behind the tip.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">Reads only the ink you lay down, not the whole page.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Bluetooth Low Energy.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">Each line reaches your computer the moment you lift the tip.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">USB-C.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">Charges with the same cable as your laptop.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Swappable tips.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">Click on a new colour or a fresh tip in seconds.</p></div>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Anodised aluminium.</h3><p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: #6E6E73">A bead-blasted body built to last for years.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1168px; margin: 0 auto; padding: 80px 20px 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 44px 40px 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">Tips</p>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Four colours. One pen.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Yellow, pink, green and blue. Give each colour a meaning and MarqIt sorts your notes by it.</p>
+</div>
+<img src="images/tips.jpg" alt="Four replaceable tips in yellow, pink, green and blue" style="width: 100%; height: auto; display: block; margin-top: auto">
+</div>
+<div style="background: #F5F5F7; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 44px 40px 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">In the box</p>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Ready when you open it.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">The pen, spare tips and everything you need to start, in a box worth keeping.</p>
+</div>
+<img src="images/box.jpg" alt="The MarqIt box slid open, showing the pen and spare tips" style="width: 100%; height: auto; display: block; margin-top: auto">
+</div>
+</div>
+</section>
+
+<section style="max-width: 1168px; margin: 0 auto; padding: 20px 20px 20px">
+<div style="background: #F5F5F7; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 48px 44px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">Materials</p><h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Made to be kept.</h2></div>
+<p style="margin: 0; max-width: 420px; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Anodised aluminium. Hard-coated camera glass. A joint you can barely feel.</p>
+</div>
+<img src="images/joint.jpg" alt="Close-up of the joint between tip and body, with material callouts" style="width: 100%; height: auto; display: block">
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 100px 20px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Tech specs.</h2>
+<a href="specs.html" style="font-size: 17px">See all specs ›</a>
+</section>
+<section style="max-width: 1120px; margin: 0 auto; padding: 0 20px 120px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Camera</dt><dd style="margin: 0; font-size: 18px">Integrated, behind the tip</dd></div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Connectivity</dt><dd style="margin: 0; font-size: 18px">Bluetooth Low Energy</dd></div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Charging</dt><dd style="margin: 0; font-size: 18px">USB-C</dd></div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Battery</dt><dd style="margin: 0; font-size: 18px">[XX] hours of capture</dd></div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Body</dt><dd style="margin: 0; font-size: 18px">Anodised aluminium</dd></div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E5E5EA; padding-top: 16px"><dt style="font-size: 14px; color: #6E6E73">Works with</dt><dd style="margin: 0; font-size: 18px">[macOS, Windows, iPadOS]</dd></div>
+</dl>
+</section>
+
+<section style="border-top: 1px solid #E5E5EA; padding: clamp(80px, 12vw, 120px) 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08">Be first to MarqIt.</h2>
+<div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center">
+<a href="waitlist.html" style="background: #E0A500; color: #000; padding: 12px 22px; border-radius: 980px; font-size: 16px; font-weight: 500">Join the waitlist</a>
+<a href="products.html" style="font-size: 16px">See all products ›</a>
+</div>
+</section>
+<footer style="border-top: 1px solid #E5E5EA; padding: 32px 24px 48px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6E73">
+<span>© 2026 MarqIt. Designed in Uppsala.</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<a href="products.html" style="color: #6E6E73">Products</a>
+<a href="index.html" style="color: #6E6E73">Privacy</a>
+<a href="index.html" style="color: #6E6E73">Contact</a>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>

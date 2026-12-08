@@ -14,6 +14,8 @@
 html{scroll-behavior:smooth}
 img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.buy-thumbs{flex:1 1 100% !important;max-width:none !important;flex-direction:row !important}.buy-thumbs>*{flex:1 1 0 !important;width:auto !important;min-width:0}}
+
 body{margin:0;background:#FFFFFF}
 a{color:#8A6500;text-decoration:none}a:hover{color:#5C4300}
 nav{background:#000 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
@@ -52,23 +54,43 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 </div>
 </div>
 </nav>
-<header id="pen-top" style="padding: clamp(56px, 8vw, 96px) 20px 40px">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-<div style="flex: 1 1 360px; max-width: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; color: #8A6500">MarqIt Pen</p>
-<h1 style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02">The highlighter that remembers.</h1>
-<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #6E6E73">Matte black, real ink and a camera inside. Mark a line on paper and it lands in your notes, sorted and sourced.</p>
-<p style="margin: 0; font-size: 21px; font-weight: 500">[PRICE]</p>
-<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px">
-<button type="button" disabled style="height: 46px; padding: 0 24px; border-radius: 980px; border: 1px solid #D2D2D7; background: transparent; color: #6E6E73; font-size: 16px; font-weight: 500; font-family: inherit; cursor: default">Coming soon</button>
-<a href="waitlist.html" style="background: #E0A500; color: #000; padding: 13px 24px; border-radius: 980px; font-size: 16px; font-weight: 500">Join the waitlist</a>
+<section id="buy" style="max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) 20px clamp(48px, 8vw, 96px)">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 999 1 380px; min-width: 0; aspect-ratio: 1 / 1; background: #F5F5F7; border-radius: 28px; overflow: hidden"><img id="buy-main" src="images/pen-gray.jpg" alt="The MarqIt Pen, tip up" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="buy-thumbs" style="flex: 1 1 96px; max-width: 132px; min-width: 64px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" class="buy-thumb" data-i="0" aria-label="The MarqIt Pen, tip up" style="flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid #1D1D1F; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer"><img src="images/pen-gray.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<button type="button" class="buy-thumb" data-i="1" aria-label="The tip at the end of a highlighted line" style="flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer; opacity: 0.75"><img src="images/g-macro.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<button type="button" class="buy-thumb" data-i="2" aria-label="Tips in four colours" style="flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer; opacity: 0.75"><img src="images/g-tips.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<button type="button" class="buy-thumb" data-i="3" aria-label="The MarqIt box with pen and spare tips" style="flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer; opacity: 0.75"><img src="images/g-box.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<button type="button" class="buy-thumb" data-i="4" aria-label="Close-up of the joint between tip and body" style="flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer; opacity: 0.75"><img src="images/g-joint.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
 </div>
 </div>
-<div style="flex: 0 1 380px; display: flex; justify-content: center">
-<img src="images/hero-white.jpg" alt="The MarqIt Pen standing on its end, tip up" style="height: 620px; width: auto; max-width: 100%; object-fit: contain; display: block">
+<div style="flex: 1 1 360px; min-width: 0; max-width: 540px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #8A6500">New · Coming soon</p>
+<p style="margin: 0; font-size: 20px; color: #1D1D1F">The highlighter that remembers</p>
+<h1 style="margin: 0; font-size: clamp(40px, 4.6vw, 60px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02">MarqIt Pen</h1>
+<p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.55; color: #48484A">Matte black, real ink and a camera behind the tip. Mark a line on paper and it lands in your notes, sorted and sourced.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="buy-var" data-i="0" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; border-radius: 16px; border: 2px solid #1D1D1F; background: #FFFFFF; font-family: inherit; color: #1D1D1F; cursor: pointer"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 6px solid #1D1D1F; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 500">MarqIt Pen</span><span style="font-size: 14px; color: #6E6E73">Pen with one yellow tip</span></span><span style="font-size: 16px; font-weight: 500">[PRICE]</span></button>
+<button type="button" class="buy-var" data-i="1" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; border-radius: 16px; border: 2px solid #E5E5EA; background: #FFFFFF; font-family: inherit; color: #1D1D1F; cursor: pointer"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C7C7CC; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; font-weight: 500">MarqIt Pen + Tip Pack</span><span style="font-size: 14px; color: #6E6E73">Pen plus yellow, pink, green and blue tips</span></span><span style="font-size: 16px; font-weight: 500">[PRICE]</span></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" disabled style="height: 54px; padding: 0 28px; border-radius: 980px; border: 0; background: #1D1D1F; color: #FFFFFF; font-size: 17px; font-weight: 500; font-family: inherit; cursor: default">Coming soon</button>
+<a href="waitlist.html" style="background: #E0A500; color: #000; padding: 16px 26px; border-radius: 980px; font-size: 17px; font-weight: 500">Join the waitlist</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6E6E73">Prices and shipping are announced at launch. Waitlist members hear first.</p>
+<div style="border: 1px solid #E5E5EA; border-radius: 20px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 16px">
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17" cy="17.5" r="1.6"></circle></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Shipping</span><span style="font-size: 16px">[Shipping details]</span></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Connectivity</span><span style="font-size: 16px">Bluetooth Low Energy</span></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="4"></rect><path d="M12 7v4"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Charging</span><span style="font-size: 16px">USB-C</span></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"></rect><path d="M21 11v2M6 10v4M9 10v4"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Battery</span><span style="font-size: 16px">[XX] hours of capture</span></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l8-8 4 4-8 8H6zM14 10l2-2 4 4-2 2"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Tips</span><span style="font-size: 16px">Replaceable chisel tips</span></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><div style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6E73">Warranty</span><span style="font-size: 16px">[Warranty]</span></div></div>
 </div>
 </div>
-</header>
+</div>
+</section>
 
 <section style="max-width: 1168px; margin: 0 auto; padding: 40px 20px 20px">
 <div style="background: #F5F5F7; border-radius: 32px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
@@ -157,5 +179,18 @@ a:not([style*="background"]):not([style*="border"]):not([aria-label]):hover::bef
 </div>
 </footer>
 </div>
+<script>
+(function () {
+  var TH_ON = "flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid #1D1D1F; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer", TH_OFF = "flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #F5F5F7; cursor: pointer; opacity: 0.75", V_ON = "display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; border-radius: 16px; border: 2px solid #1D1D1F; background: #FFFFFF; font-family: inherit; color: #1D1D1F; cursor: pointer", V_OFF = "display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; border-radius: 16px; border: 2px solid #E5E5EA; background: #FFFFFF; font-family: inherit; color: #1D1D1F; cursor: pointer", DOT_ON = "flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 6px solid #1D1D1F; box-sizing: border-box", DOT_OFF = "flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C7C7CC; box-sizing: border-box";
+  var main = document.getElementById('buy-main'), th = document.querySelectorAll('.buy-thumb'), vs = document.querySelectorAll('.buy-var');
+  th.forEach(function (b) { b.addEventListener('click', function () {
+    var img = b.querySelector('img'); main.src = img.src; main.alt = b.getAttribute('aria-label');
+    th.forEach(function (o) { o.setAttribute('style', o === b ? TH_ON : TH_OFF); });
+  }); });
+  vs.forEach(function (b) { b.addEventListener('click', function () {
+    vs.forEach(function (o) { o.setAttribute('style', o === b ? V_ON : V_OFF); o.firstElementChild.setAttribute('style', o === b ? DOT_ON : DOT_OFF); });
+  }); });
+})();
+</script>
 </body>
 </html>

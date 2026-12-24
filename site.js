@@ -1,10 +1,11 @@
 /* Shared script for every page. */
 
-/* Where waitlist addresses are sent. While this is empty the form is switched off
+/* Where waitlist addresses are sent: the "action" address in the Brevo form's embed code
+   (https://sibforms.com/serve/...). While this is empty the form is switched off
    and says so, so that nobody believes they signed up when nothing was saved. */
 var WAITLIST_URL = '';
-/* The name the form service expects for the address ("EMAIL" for Brevo). */
-var WAITLIST_FIELD = 'EMAIL';
+/* True when Brevo sends an email that has to be confirmed before the address counts. */
+var WAITLIST_CONFIRM = true;
 
 (function () {
   /* Phone menu */
@@ -31,12 +32,18 @@ var WAITLIST_FIELD = 'EMAIL';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = new FormData();
-      data.append(WAITLIST_FIELD, form.querySelector('input').value);
+      data.append('EMAIL', form.querySelector('input').value);
+      data.append('email_address_check', ''); /* Brevo's trap for bots, must be empty */
+      data.append('locale', 'en');
       btn.disabled = true;
       status.textContent = 'Adding you…';
-      fetch(WAITLIST_URL, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); })
-        .then(function () { form.hidden = true; status.textContent = 'Thank you. You are on the list.'; })
+      fetch(WAITLIST_URL + '?isAjax=1', { method: 'POST', body: data })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          if (!d.success) throw new Error('refused');
+          form.hidden = true;
+          status.textContent = WAITLIST_CONFIRM ? 'Almost there. Open the email we just sent you and confirm your address.' : 'Thank you. You are on the list.';
+        })
         .catch(function () { btn.disabled = false; status.textContent = 'That did not work, and your address was not saved. Please try again.'; });
     });
   });

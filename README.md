@@ -13,7 +13,7 @@ Static site, no build step. Each page is its own HTML file. All pages share `sit
 
 ## Before the waitlist opens
 
-- Set `WAITLIST_URL` (and `WAITLIST_FIELD`) at the top of `site.js`. While it is empty the form is switched off and says "Opening soon".
+- Set `WAITLIST_URL` at the top of `site.js` to the `action` address in the Brevo form's embed code, and `WAITLIST_CONFIRM` to whether Brevo sends a confirmation email. The Brevo form must not use a captcha. While it is empty the form is switched off and says "Opening soon".
 - Name the form service on `privacy.html`, with who is legally responsible for the addresses.
 - Add a contact address with a working inbox to `privacy.html` (and a contact page, if wanted).
 

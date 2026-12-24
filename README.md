@@ -15,7 +15,7 @@ Static site, no build step. Each page is its own HTML file. All pages share `sit
 
 - Set `WAITLIST_URL` (and `WAITLIST_FIELD`) at the top of `site.js`. While it is empty the form is switched off and says "Opening soon".
 - Name the form service on `privacy.html`, with who is legally responsible for the addresses.
-- Make sure the contact address on `contact.html` and `privacy.html` has a working inbox.
+- Add a contact address with a working inbox to `privacy.html` (and a contact page, if wanted).
 
 ## To do
 

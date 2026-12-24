@@ -45,7 +45,7 @@
 <p class="lead">The first batch goes to the waitlist. One email when it is ready. Nothing else.</p>
 <form class="form">
 <label for="email" class="sr-only">Email address</label>
-<input id="email" name="email" type="email" required autocomplete="email" placeholder="you@mail.se">
+<input id="email" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An address like you@mail.se" autocomplete="email" placeholder="you@mail.se">
 <button class="btn btn-gold" type="submit">Join the waitlist</button>
 </form>
 <p class="body form-status" role="status"></p>

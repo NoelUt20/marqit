@@ -2,7 +2,7 @@
 
 Landing page for MarqIt, a real-ink highlighter with a camera inside.
 
-Static site: `index.html` plus `images/`. No build step.
+Static site, no build step. Each page is its own HTML file. All pages share `site.css` (look) and `site.js` (menu, waitlist form, scroll effects), so change colours, sizes and spacing there and not in the pages. The top bar and footer are repeated in every page: change them in all of them.
 
 ## Publish with GitHub Pages
 
@@ -11,8 +11,13 @@ Static site: `index.html` plus `images/`. No build step.
 3. Under "Build and deployment", choose "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
 4. After a minute the site is live at `https://<username>.github.io/<repo>/`.
 
+## Before the waitlist opens
+
+- Set `WAITLIST_URL` (and `WAITLIST_FIELD`) at the top of `site.js`. While it is empty the form is switched off and says "Opening soon".
+- Name the form service on `privacy.html`, with who is legally responsible for the addresses.
+- Make sure the contact address on `contact.html` and `privacy.html` has a working inbox.
+
 ## To do
 
-- The waitlist form only shows a confirmation; it does not store emails yet. Connect it to a form service (for example Formspree or Tally) before launch.
-- Fill in the placeholders for battery life and supported platforms.
-- Link "Download the Marqit extension" when the extension exists.
+- Fill in price, battery life, size and weight when they are known ("Announced at launch" for now).
+- Link the extension on `download.html` when it is in the Chrome Web Store.

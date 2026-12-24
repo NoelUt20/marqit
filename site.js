@@ -5,7 +5,7 @@
    and says so, so that nobody believes they signed up when nothing was saved. */
 var WAITLIST_URL = 'https://f5dbd6c7.sibforms.com/serve/MUIFAJmFKWHWbLmF50VvF0Ua3VdZbLENxhxUnjEMADSRDztlqvD2nSKYAfa_aLRERKQsKLs0umnlhVlbrI12GcR1_VHE9bXgwZIsEhVqWCQGxsMQ5mdd139vufSjMjIpJ8UiBMHn8WGNLUBUIVgOt0wP5NY0iWDUUwVC_7rUSSx7w9Un1OCDyQKmo2u3rcXOIw3UQTOBMHtjj_w-bA==';
 /* True when Brevo sends an email that has to be confirmed before the address counts. */
-var WAITLIST_CONFIRM = false;
+var WAITLIST_CONFIRM = true;
 
 (function () {
   /* Phone menu */
@@ -43,7 +43,7 @@ var WAITLIST_CONFIRM = false;
           /* Brevo answers "success" without a message when it takes the sender for a bot and drops the address. */
           if (!d.success || !d.message) throw new Error('not saved');
           form.hidden = true;
-          status.textContent = WAITLIST_CONFIRM ? 'Almost there. Open the email we just sent you and confirm your address.' : 'Thank you. You are on the list.';
+          status.textContent = WAITLIST_CONFIRM ? 'Almost there. Open the email we just sent you and click the link to confirm. If you cannot find it, look in your spam folder.' : 'Thank you. You are on the list.';
         })
         .catch(function () { btn.disabled = false; status.textContent = 'That did not work, and your address was not saved. Please try again.'; });
     });

@@ -4,7 +4,9 @@ Landing page for MarqIt, a real-ink highlighter with a camera inside.
 
 Static site, no build step. Each page is its own HTML file. All pages share `site.css` (look) and `site.js` (menu, waitlist form, scroll effects), so change colours, sizes and spacing there and not in the pages. The top bar and footer are repeated in every page: change them in all of them.
 
-The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The pages load `site.css?v=2` and `site.js?v=2`: raise the number in every page when either file changes, so visitors never get an old copy.
+Links and addresses leave out `.html` (marqit.se/pen, not marqit.se/pen.html). The files keep their names, and old addresses still work.
+
+The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The pages load `site.css?v=3` and `site.js?v=3`: raise the number in every page when either file changes, so visitors never get an old copy.
 
 ## Publish
 

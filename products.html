@@ -17,14 +17,14 @@
 <meta property="og:image" content="https://marqit.se/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
 <div class="wrap">
-<a class="brand" href="index.html" aria-label="marqit, home"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="#F5F5F7" stroke-width="4"/><path d="M10 28H64L59 37H5Z" fill="#E0A500"/></svg><span>marqit</span></a>
+<a class="brand" href="index.html" aria-label="marqit, home"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 28H64L59 37H5Z" fill="currentColor"/></svg><span>marqit</span></a>
 <div class="nav-end">
 <nav class="nav-links" id="menu" aria-label="Main">
 <a class="link" href="overview.html">Overview</a>
@@ -34,11 +34,10 @@
 <a class="link" href="download.html">Extension</a>
 <a class="link lang" href="sv/products.html" lang="sv" hreflang="sv">Svenska</a>
 </nav>
-<a class="btn btn-gold" href="waitlist.html">Join the waitlist</a>
+<a class="btn" href="waitlist.html">Get in line</a>
 <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h16M3 15h16"/></svg></button>
 </div>
 </div>
-<div class="bar"><div></div></div>
 </header>
 
 <main id="main">
@@ -53,17 +52,17 @@
 <h2 class="sr-only">All products</h2>
 <div class="grid grid-3">
 <div class="card product">
-<div class="pic"><img src="images/hero-white.jpg" alt="The MarqIt Pen, tip up" width="1000" height="2020" loading="lazy"></div>
+<div class="pic"><img src="images/g-pen.jpg" alt="The MarqIt pen on yellow paper" width="858" height="858" loading="lazy"></div>
 <div class="txt"><h3><a class="link" href="pen.html">MarqIt Pen</a></h3><p class="small">Matte black. Real ink. Camera inside.</p>
 <div class="row"><span class="note">Price at launch</span><a class="btn btn-dark btn-s" href="pen.html">See more<span class="sr-only"> about the MarqIt Pen</span></a></div></div>
 </div>
 <div class="card product">
-<div class="pic"><img src="images/tips.jpg" alt="Four replaceable tips in yellow, pink, green and blue" width="2000" height="872" loading="lazy"></div>
+<div class="pic"><img src="images/tips.jpg" alt="Four replaceable tips in yellow, pink, green and blue" width="1044" height="1046" loading="lazy"></div>
 <div class="txt"><h3><a class="link" href="tip-pack.html">Tip Pack</a></h3><p class="small">Yellow, pink, green and blue.</p>
 <div class="row"><span class="note">Price at launch</span><a class="btn btn-dark btn-s" href="tip-pack.html">See more<span class="sr-only"> about the Tip Pack</span></a></div></div>
 </div>
 <div class="card product">
-<div class="pic"><img src="images/tip-yellow.jpg" alt="Three yellow chisel tips" width="1300" height="1300" loading="lazy"></div>
+<div class="pic"><img src="images/refill.jpg" alt="Three yellow chisel tips" width="1044" height="1046" loading="lazy"></div>
 <div class="txt"><h3><a class="link" href="yellow-refill.html">Yellow Refill</a></h3><p class="small">Three chisel tips in the classic colour.</p>
 <div class="row"><span class="note">Price at launch</span><a class="btn btn-dark btn-s" href="yellow-refill.html">See more<span class="sr-only"> about the Yellow Refill</span></a></div></div>
 </div>
@@ -71,13 +70,13 @@
 </section>
 <section class="wrap section">
 <div class="grid grid-2">
-<div class="panel panel-white panel-tall">
+<div class="panel panel-tall">
 <div class="panel-text"><p class="eyebrow">Tips</p><h2>Swap the tip. Keep the pen.</h2><p class="body">When the ink runs out, only the tip is replaced. The camera and the battery stay with you.</p></div>
-<img src="images/tips.jpg" alt="Four replaceable tips in yellow, pink, green and blue" width="2000" height="872" loading="lazy">
+<img src="images/tips-yellow.jpg" alt="Four replaceable tips in yellow, pink, green and blue" width="1306" height="858" loading="lazy">
 </div>
 <div class="panel panel-tall">
 <div class="panel-text"><p class="eyebrow">In the box</p><h2>Ready when you open it.</h2><p class="body">The pen, spare tips and everything you need to start, in a box worth keeping.</p></div>
-<img src="images/box.jpg" alt="The MarqIt box slid open, showing the pen and spare tips" width="2000" height="1160" loading="lazy">
+<img src="images/box.jpg" alt="The MarqIt box with pen and spare tips" width="1306" height="858" loading="lazy">
 </div>
 </div>
 </section>
@@ -89,18 +88,24 @@
 <div><dt>Out of yellow</dt><dd>Yellow Refill, three tips</dd></div>
 </dl>
 </section>
-<section class="cta">
-<h2>Be first to MarqIt.</h2>
-<div class="actions">
-<a class="btn btn-gold" href="waitlist.html">Join the waitlist</a>
-<a class="link" href="products.html">See all products ›</a>
+<section class="last">
+<div class="wrap">
+<h2>Be first in line.</h2>
+<p class="lead">The first pens go to the waitlist. One email when it is ready. Nothing else.</p>
+<form class="form">
+<label for="email" class="sr-only">Email address</label>
+<input id="email" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An address like you@mail.se" autocomplete="email" placeholder="you@mail.se">
+<button class="btn" type="submit">Get in line</button>
+</form>
+<p class="body form-status" role="status"></p>
+<p class="note form-note">We use your address to write to you when MarqIt is ready to order, and for nothing else. Read the <a class="link" href="privacy.html">privacy page</a>.</p>
 </div>
 </section>
 </main>
 
 <footer class="foot">
 <div class="wrap row">
-<span>© 2026 MarqIt. Designed in Uppsala.<br>MarqIt is in development. Product pictures are renders.</span>
+<span>© 2026 MarqIt. Designed in Uppsala.<br>MarqIt is in development. Product pictures are illustrations.</span>
 <nav aria-label="Footer">
 <a class="link" href="overview.html">Overview</a>
 <a class="link" href="products.html" aria-current="page">Products</a>
@@ -113,6 +118,6 @@
 </nav>
 </div>
 </footer>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

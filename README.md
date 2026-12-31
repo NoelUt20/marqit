@@ -4,7 +4,7 @@ Landing page for MarqIt, a real-ink highlighter with a camera inside.
 
 Static site, no build step. Each page is its own HTML file. All pages share `site.css` (look) and `site.js` (menu, waitlist form, scroll effects), so change colours, sizes and spacing there and not in the pages. The top bar and footer are repeated in every page: change them in all of them.
 
-The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The front page animation is in `site.js` and works in both languages.
+The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The pages load `site.css?v=2` and `site.js?v=2`: raise the number in every page when either file changes, so visitors never get an old copy.
 
 ## Publish
 
@@ -17,7 +17,6 @@ marqit.se is built from the `gh-pages` branch. Merge changes into `main` first, 
 
 ## To do
 
-- Verify marqit.se as a sending domain in Brevo, so confirmation emails stay out of spam.
 - Add a contact address with a working inbox to `privacy.html`.
 - Fill in price, battery life, size and weight when they are known ("Announced at launch" for now).
 - Link the extension on `download.html` when it is in the Chrome Web Store.

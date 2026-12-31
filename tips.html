@@ -6,6 +6,9 @@
 <title>MarqIt – Tips</title>
 <meta name="description" content="Replaceable MarqIt tips in four colours. When the ink runs out, swap the tip and keep the pen.">
 <link rel="canonical" href="https://marqit.se/tips.html">
+<link rel="alternate" hreflang="en" href="https://marqit.se/tips.html">
+<link rel="alternate" hreflang="sv" href="https://marqit.se/sv/tips.html">
+<link rel="alternate" hreflang="x-default" href="https://marqit.se/tips.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MarqIt">
 <meta property="og:title" content="MarqIt – Tips">
@@ -14,14 +17,14 @@
 <meta property="og:image" content="https://marqit.se/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
 <div class="wrap">
-<a class="brand" href="index.html" aria-label="marqit, home"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="#F5F5F7" stroke-width="4"/><path d="M10 28H64L59 37H5Z" fill="#E0A500"/></svg><span>marqit</span></a>
+<a class="brand" href="index.html" aria-label="marqit, home"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4H18M46 4H60V18M60 46V60H46M18 60H4V46" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 28H64L59 37H5Z" fill="currentColor"/></svg><span>marqit</span></a>
 <div class="nav-end">
 <nav class="nav-links" id="menu" aria-label="Main">
 <a class="link" href="overview.html">Overview</a>
@@ -29,12 +32,12 @@
 <a class="link" href="tips.html" aria-current="page">Tips</a>
 <a class="link" href="specs.html">Specs</a>
 <a class="link" href="download.html">Extension</a>
+<a class="link lang" href="sv/tips.html" lang="sv" hreflang="sv">Svenska</a>
 </nav>
-<a class="btn btn-gold" href="waitlist.html">Join the waitlist</a>
+<a class="btn" href="waitlist.html">Get in line</a>
 <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h16M3 15h16"/></svg></button>
 </div>
 </div>
-<div class="bar"><div></div></div>
 </header>
 
 <main id="main">
@@ -42,26 +45,29 @@
 <div class="wrap">
 <p class="eyebrow">Tips</p>
 <h1>One pen. Endless tips.</h1>
-<p class="lead">Tips click on and off in seconds. When the ink runs out, swap the tip and keep the pen.</p>
+<p class="lead">Tips slide in and out in seconds. When the ink runs out, swap the tip and keep the pen.</p>
 </div>
 </div>
-<section class="wrap section">
-<div class="panel panel-white"><img src="images/tips.jpg" alt="Four replaceable tips in yellow, pink, green and blue" width="2000" height="872"></div>
-</section>
-<section class="wrap section stack">
+<section class="ink-bg pick">
+<div class="wrap grid-2">
+<div><h2>Pick your ink.</h2><p class="lead">Four colours of tip. Go on, press one.</p>
+<div class="sw" role="group" aria-label="Tip colour"><button type="button" style="--b:#FFDD00" data-k="y" aria-label="Yellow" aria-pressed="true"></button><button type="button" style="--b:#FF8CC6" data-k="p" aria-label="Pink" aria-pressed="false"></button><button type="button" style="--b:#5FE08B" data-k="g" aria-label="Green" aria-pressed="false"></button><button type="button" style="--b:#7DB8FF" data-k="b" aria-label="Blue" aria-pressed="false"></button></div></div>
+<img class="ink" data-kind="pen" src="images/pen-y.webp" alt="The MarqIt pen with the tip in the colour you picked" width="246" height="1700" loading="lazy">
+</div>
+</section><section class="wrap section stack">
 <div class="stack-s"><h2>A colour for every kind of note.</h2><p class="body">Each colour can hold its own kind of highlight. This is one way to use them. You decide what they mean.</p></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))">
-<div class="card"><span class="swatch" style="background:#FFE600"></span><h3>Yellow</h3><p class="small">Key points</p></div>
-<div class="card"><span class="swatch" style="background:#FF5FC4"></span><h3>Pink</h3><p class="small">Definitions</p></div>
-<div class="card"><span class="swatch" style="background:#A6FF3D"></span><h3>Green</h3><p class="small">Case law and examples</p></div>
-<div class="card"><span class="swatch" style="background:#22D3FF"></span><h3>Blue</h3><p class="small">Questions to come back to</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))">
+<div class="card sw-card"><span class="swatch" style="background:#FFDD00"></span><h3>Yellow</h3><p class="small">Key points</p></div>
+<div class="card sw-card"><span class="swatch" style="background:#FF8CC6"></span><h3>Pink</h3><p class="small">Definitions</p></div>
+<div class="card sw-card"><span class="swatch" style="background:#5FE08B"></span><h3>Green</h3><p class="small">Case law and examples</p></div>
+<div class="card sw-card"><span class="swatch" style="background:#7DB8FF"></span><h3>Blue</h3><p class="small">Questions to come back to</p></div>
 </div>
 </section>
 <section class="wrap section stack">
 <h2>A new tip in three steps.</h2>
 <ol class="grid steps">
-<li class="step"><span class="eyebrow">01</span><h3>Pull</h3><p class="body">Take hold of the tip and pull it straight off the body.</p></li>
-<li class="step"><span class="eyebrow">02</span><h3>Click</h3><p class="body">Push the new tip on until it clicks.</p></li>
+<li class="step"><span class="eyebrow">01</span><h3>Pull</h3><p class="body">Take hold of the tip and pull it straight out.</p></li>
+<li class="step"><span class="eyebrow">02</span><h3>Push</h3><p class="body">Slide the new tip in until it stops.</p></li>
 <li class="step"><span class="eyebrow">03</span><h3>Mark</h3><p class="body">Keep reading. There is nothing to set up.</p></li>
 </ol>
 </section>
@@ -73,18 +79,24 @@
 <div class="card"><h3>Two ways to buy.</h3><p class="small">All four colours in the <a class="link" href="tip-pack.html">Tip Pack</a>, or three yellow in the <a class="link" href="yellow-refill.html">Yellow Refill</a>.</p></div>
 </div>
 </section>
-<section class="cta">
-<h2>Be first to MarqIt.</h2>
-<div class="actions">
-<a class="btn btn-gold" href="waitlist.html">Join the waitlist</a>
-<a class="link" href="products.html">See all products ›</a>
+<section class="last">
+<div class="wrap">
+<h2>Be first in line.</h2>
+<p class="lead">The first pens go to the waitlist. One email when it is ready. Nothing else.</p>
+<form class="form">
+<label for="email" class="sr-only">Email address</label>
+<input id="email" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An address like you@mail.se" autocomplete="email" placeholder="you@mail.se">
+<button class="btn" type="submit">Get in line</button>
+</form>
+<p class="body form-status" role="status"></p>
+<p class="note form-note">We use your address to write to you when MarqIt is ready to order, and for nothing else. Read the <a class="link" href="privacy.html">privacy page</a>.</p>
 </div>
 </section>
 </main>
 
 <footer class="foot">
 <div class="wrap row">
-<span>© 2026 MarqIt. Designed in Uppsala.<br>MarqIt is in development. Product pictures are renders.</span>
+<span>© 2026 MarqIt. Designed in Uppsala.<br>MarqIt is in development. Product pictures are illustrations.</span>
 <nav aria-label="Footer">
 <a class="link" href="overview.html">Overview</a>
 <a class="link" href="products.html">Products</a>
@@ -93,9 +105,10 @@
 <a class="link" href="download.html">Extension</a>
 <a class="link" href="waitlist.html">Waitlist</a>
 <a class="link" href="privacy.html">Privacy</a>
+<a class="link lang" href="sv/tips.html" lang="sv" hreflang="sv">Svenska</a>
 </nav>
 </div>
 </footer>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

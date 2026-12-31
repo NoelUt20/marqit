@@ -7,6 +7,11 @@ var WAITLIST_URL = 'https://f5dbd6c7.sibforms.com/serve/MUIFAJmFKWHWbLmF50VvF0Ua
 /* True when Brevo sends an email that has to be confirmed before the address counts. */
 var WAITLIST_CONFIRM = true;
 
+/* Old addresses such as /pen.html still work. Show them as /pen. */
+if (location.hostname === 'marqit.se' && /\.html$/.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+
 (function () {
   var SV = document.documentElement.lang === 'sv';
   function say(en, sv) { return SV ? sv : en; }

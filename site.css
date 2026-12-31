@@ -26,7 +26,7 @@ main>.section:last-of-type,main>.section:has(+.last){padding-bottom:var(--gap)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:40px 32px}
 .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.ink-bg,.page-head,.hero,.demo,.last,.nav{background:var(--c);transition:background .45s}
+.ink-bg,.page-head,.demo,.last,.nav{background:var(--c);transition:background .45s}
 .black{background:var(--ink);color:#FFF}
 
 /* Type */
@@ -148,13 +148,19 @@ a{color:inherit}
 .foot :focus-visible{outline-color:#FFF}
 
 /* Home */
-.hero{position:relative;overflow:hidden}
+/* Black opening: the yellow is the menu bar, the tip and the sign-up button */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#FFF}
+.hero .btn{background:var(--c);color:var(--ink)}
+.hero .form .btn:not(:disabled):hover{background:var(--ink);color:#FFF}
+.hero .form{border-color:#FFF}
+.hero :focus-visible{outline-color:#FFF}
+.hero input:focus-visible,.hero .btn:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 .hero .wrap{position:relative;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:20px;padding-bottom:72px}
 .hero h1{font-size:clamp(50px,8.1vw,140px)}
 .hero .lead{margin:26px 0 30px}
-.hero-pen{position:absolute;right:clamp(50px,13vw,250px);bottom:8vh;height:100vh;width:auto;max-width:none;transform:rotate(9deg);transform-origin:50% 100%;filter:drop-shadow(-26px 18px 18px rgba(0,0,0,.22));animation:drop .7s cubic-bezier(.2,1.25,.4,1) both}
+.hero-pen{position:absolute;right:clamp(50px,13vw,250px);bottom:8vh;height:100vh;width:auto;max-width:none;transform:rotate(9deg);transform-origin:50% 100%;animation:drop .7s cubic-bezier(.2,1.25,.4,1) both}
 @keyframes drop{from{transform:translateY(-60vh) rotate(9deg)}}
-.demo{padding-bottom:var(--gap)}
+.demo{padding:var(--gap) 0}
 .demo h2 span{display:inline-block}
 .demo-g{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;margin:36px 0 18px;align-items:start}
 .sheet,.doc{background:#FFF;padding:clamp(24px,3vw,46px);position:relative}

@@ -43,17 +43,23 @@
 
 <main id="main">
 <section class="hero">
+<picture>
+<source media="(max-width:819px)" srcset="images/hero-road-tall.jpg" width="1000" height="2100">
+<img src="images/hero-road.jpg" alt="A dark forest road at night, seen from above. A huge MarqIt pen draws the yellow line down the middle of it." width="2400" height="1350">
+</picture>
 <div class="wrap">
 <div class="hero-text">
 <p class="eyebrow">For students, researchers and lawyers</p>
 <h1>Highlight once.<br>Remember everything.</h1>
 <p class="lead">A real-ink highlighter with a camera inside. Every line you mark lands in your notes: sorted, sourced and searchable.</p>
-<div class="actions">
-<a class="btn btn-gold" href="waitlist.html">Join the waitlist</a>
-<a class="link" href="overview.html">See how it works ›</a>
+<form class="form">
+<label for="email-top" class="sr-only">Email address</label>
+<input id="email-top" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An address like you@mail.se" autocomplete="email" placeholder="you@mail.se">
+<button class="btn btn-gold" type="submit">Join the waitlist</button>
+</form>
+<p class="form-status" role="status"></p>
+<p class="hero-note">One email when it is ready. Nothing else. <a class="link" href="overview.html">See how it works ›</a></p>
 </div>
-</div>
-<div class="hero-pen"><div class="pen-in"><div id="pen"><img src="images/hero-white.jpg" alt="The MarqIt pen, tip up" width="1000" height="2020"></div></div></div>
 </div>
 </section>
 

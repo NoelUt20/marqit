@@ -130,18 +130,13 @@ var WAITLIST_CONFIRM = true;
 
   /* Reading bar, and the home page's scroll effects */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = document.querySelector('.bar div'), pen = document.getElementById('pen');
-  var hero = document.querySelector('.hero .wrap'), stage = document.querySelector('.statement'), line = stage && stage.querySelector('p');
+  var bar = document.querySelector('.bar div');
+  var stage = document.querySelector('.statement'), line = stage && stage.querySelector('p');
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function tick() {
     var y = window.scrollY, h = window.innerHeight, r;
     bar.style.width = clamp(y / Math.max(1, document.documentElement.scrollHeight - h)) * 100 + '%';
-    if (reduce || !hero) return;
-    var p = clamp(y / 700);
-    pen.style.transform = 'translate(' + -150 * p + 'px,' + 170 * p + 'px) rotate(' + -48 * p + 'deg) scale(' + (1 - 0.12 * p) + ')';
-    r = hero.getBoundingClientRect();
-    var a = clamp(-r.top / (r.height * 0.8));
-    hero.style.opacity = 1 - a;
+    if (reduce || !stage) return;
     r = stage.getBoundingClientRect();
     var t = clamp((h - r.top) / (r.height + h));
     line.style.opacity = t < 0.34 ? t / 0.34 : t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;

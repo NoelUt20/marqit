@@ -43,17 +43,23 @@
 
 <main id="main">
 <section class="hero">
+<picture>
+<source media="(max-width:819px)" srcset="../images/hero-road-tall.jpg" width="1000" height="2100">
+<img src="../images/hero-road.jpg" alt="En mörk skogsväg på natten, sedd uppifrån. En jättestor MarqIt-penna drar den gula linjen mitt på vägen." width="2400" height="1350">
+</picture>
 <div class="wrap">
 <div class="hero-text">
 <p class="eyebrow">För studenter, forskare och jurister</p>
 <h1>Markera en gång.<br>Minns allt.</h1>
 <p class="lead">En överstrykningspenna med riktigt bläck och en kamera inuti. Varje rad du markerar hamnar i dina anteckningar: sorterad, sökbar och med källa.</p>
-<div class="actions">
-<a class="btn btn-gold" href="waitlist.html">Ställ dig på väntelistan</a>
-<a class="link" href="overview.html">Se hur den fungerar ›</a>
+<form class="form">
+<label for="email-top" class="sr-only">Mejladress</label>
+<input id="email-top" name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="En adress som du@mail.se" autocomplete="email" placeholder="du@mail.se">
+<button class="btn btn-gold" type="submit">Ställ dig på väntelistan</button>
+</form>
+<p class="form-status" role="status"></p>
+<p class="hero-note">Ett mejl när den är klar. Inget annat. <a class="link" href="overview.html">Se hur den fungerar ›</a></p>
 </div>
-</div>
-<div class="hero-pen"><div class="pen-in"><div id="pen"><img src="../images/hero-white.jpg" alt="MarqIt-pennan med spetsen uppåt" width="1000" height="2020"></div></div></div>
 </div>
 </section>
 

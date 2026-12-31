@@ -6,7 +6,7 @@ Static site, no build step. Each page is its own HTML file. All pages share `sit
 
 Links and addresses leave out `.html` (marqit.se/pen, not marqit.se/pen.html). The files keep their names, and old addresses still work.
 
-The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The pages load `site.css?v=4` and `site.js?v=4`: raise the number in every page when either file changes, so visitors never get an old copy.
+The Swedish pages are in `sv/`, with the same file names. A change to an English page needs the same change in `sv/`. The pages load `site.css?v=5` and `site.js?v=5`: raise the number in every page when either file changes, so visitors never get an old copy.
 
 ## Publish
 

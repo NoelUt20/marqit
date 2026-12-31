@@ -8,6 +8,9 @@ var WAITLIST_URL = 'https://f5dbd6c7.sibforms.com/serve/MUIFAJmFKWHWbLmF50VvF0Ua
 var WAITLIST_CONFIRM = true;
 
 (function () {
+  var SV = document.documentElement.lang === 'sv';
+  function say(en, sv) { return SV ? sv : en; }
+
   /* Phone menu */
   var menuBtn = document.querySelector('.menu-btn'), links = document.querySelector('.nav-links');
   function setMenu(open) {
@@ -25,8 +28,8 @@ var WAITLIST_CONFIRM = true;
     if (!WAITLIST_URL) {
       form.querySelector('input').disabled = true;
       btn.disabled = true;
-      btn.textContent = 'Opening soon';
-      status.textContent = 'The waitlist opens soon. No addresses are collected yet.';
+      btn.textContent = say('Opening soon', 'Öppnar snart');
+      status.textContent = say('The waitlist opens soon. No addresses are collected yet.', 'Väntelistan öppnar snart. Inga adresser samlas in än.');
       return;
     }
     form.addEventListener('submit', function (e) {
@@ -36,16 +39,18 @@ var WAITLIST_CONFIRM = true;
       data.append('email_address_check', ''); /* Brevo's trap for bots, must be empty */
       data.append('locale', 'en');
       btn.disabled = true;
-      status.textContent = 'Adding you…';
+      status.textContent = say('Adding you…', 'Lägger till dig…');
       fetch(WAITLIST_URL + '?isAjax=1', { method: 'POST', body: data })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           /* Brevo answers "success" without a message when it takes the sender for a bot and drops the address. */
           if (!d.success || !d.message) throw new Error('not saved');
           form.hidden = true;
-          status.textContent = WAITLIST_CONFIRM ? 'Almost there. Open the email we just sent you and click the link to confirm. If you cannot find it, look in your spam folder.' : 'Thank you. You are on the list.';
+          status.textContent = WAITLIST_CONFIRM
+            ? say('Almost there. Open the email we just sent you and click the link to confirm. If you cannot find it, look in your spam folder.', 'Nästan klart. Öppna mejlet vi just skickade och klicka på länken för att bekräfta. Hittar du det inte, titta i skräpposten.')
+            : say('Thank you. You are on the list.', 'Tack. Du står på listan.');
         })
-        .catch(function () { btn.disabled = false; status.textContent = 'That did not work, and your address was not saved. Please try again.'; });
+        .catch(function () { btn.disabled = false; status.textContent = say('That did not work, and your address was not saved. Please try again.', 'Det gick inte, och din adress sparades inte. Försök igen.'); });
     });
   });
 
@@ -59,26 +64,56 @@ var WAITLIST_CONFIRM = true;
     });
   });
 
-  /* Reading bar, and the home page's scroll effects */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = document.querySelector('.bar div'), pen = document.getElementById('pen');
-  var hero = document.querySelector('.hero .wrap'), stage = document.querySelector('.statement'), line = stage && stage.querySelector('p');
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  function tick() {
-    var y = window.scrollY, h = window.innerHeight, r;
-    bar.style.width = clamp(y / Math.max(1, document.documentElement.scrollHeight - h)) * 100 + '%';
-    if (reduce || !hero) return;
-    var p = clamp(y / 700);
-    pen.style.transform = 'translate(' + -150 * p + 'px,' + 170 * p + 'px) rotate(' + -48 * p + 'deg) scale(' + (1 - 0.12 * p) + ')';
-    r = hero.getBoundingClientRect();
-    var a = clamp(-r.top / (r.height * 0.8));
-    hero.style.opacity = 1 - a;
-    r = stage.getBoundingClientRect();
-    var t = clamp((h - r.top) / (r.height + h));
-    line.style.opacity = t < 0.34 ? t / 0.34 : t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
-    line.style.transform = 'translateY(' + (t < 0.34 ? 80 * (1 - t / 0.34) : 0) + 'px)';
+  /* The ink: a picked tip colour follows the visitor from page to page until the tab is closed */
+  var INK = { y: '#FFDD00', p: '#FF8CC6', g: '#5FE08B', b: '#7DB8FF' }, swatches = document.querySelectorAll('.sw button');
+  function ink(k) {
+    if (!INK[k]) return;
+    document.documentElement.style.setProperty('--c', INK[k]);
+    document.querySelectorAll('img.ink').forEach(function (i) { i.src = i.src.replace(/-[ypgb]\.webp$/, '-' + k + '.webp'); });
+    swatches.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
   }
-  window.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
-  window.addEventListener('resize', tick);
-  tick();
+  swatches.forEach(function (b) {
+    b.addEventListener('click', function () {
+      ink(b.dataset.k);
+      try { sessionStorage.setItem('ink', b.dataset.k); } catch (e) { /* storage is off: the colour stays on this page */ }
+    });
+  });
+  try { ink(sessionStorage.getItem('ink')); } catch (e) { /* storage is off: yellow */ }
+
+  /* Home: a marked line becomes a note, as you scroll. Without script, or with reduced motion, the finished picture shows. */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sheet = document.querySelector('.sheet');
+  if (sheet) (function () {
+    var mark = sheet.querySelector('mark'), tool = document.getElementById('dp'), note = document.getElementById('dn');
+    function draw() {
+      var box = sheet.getBoundingClientRect(), r = mark.getClientRects(), h = window.innerHeight, whole = 0, i;
+      var p = calm ? 1 : Math.max(0, Math.min(1, (h * 0.8 - r[0].top) / (h * 0.3)));
+      for (i = 0; i < r.length; i++) whole += r[i].width;
+      var left = p * whole;
+      for (i = 0; i < r.length - 1 && left > r[i].width; i++) left -= r[i].width;
+      mark.style.backgroundSize = p * 100 + '% 84%';
+      note.classList.toggle('off', p < 0.99);
+      /* the pen's tip sits at 0.3% / 50% of its picture */
+      var x = r[i].left - box.left + Math.min(left, r[i].width) - tool.offsetWidth * 0.003;
+      var y = r[i].top - box.top + r[i].height * 0.55 - tool.offsetHeight * 0.5 - (p > 0 && p < 1 ? 0 : 10);
+      /* lean the pen upright enough to stay clear of the note beside the page */
+      var room = Math.max(0, box.width + 4 - x) / tool.offsetWidth;
+      var lean = Math.max(62, Math.min(88, Math.acos(Math.min(1, room)) * 57.3));
+      tool.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + lean + 'deg)';
+    }
+    window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true });
+    window.addEventListener('resize', draw);
+    window.addEventListener('load', draw);
+    if (document.fonts) document.fonts.ready.then(draw);
+    draw();
+  })();
+
+  /* Home: the old way gets crossed out */
+  var old = document.getElementById('old');
+  if (old && !calm && 'IntersectionObserver' in window) {
+    old.classList.add('wait');
+    new IntersectionObserver(function (e, watch) {
+      if (e.some(function (x) { return x.isIntersecting; })) { watch.disconnect(); old.classList.remove('wait'); }
+    }, { threshold: 0.45 }).observe(old);
+  }
 })();

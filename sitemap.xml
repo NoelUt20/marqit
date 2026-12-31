@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://marqit.se/</loc></url>
-<url><loc>https://marqit.se/overview.html</loc></url>
-<url><loc>https://marqit.se/products.html</loc></url>
-<url><loc>https://marqit.se/pen.html</loc></url>
-<url><loc>https://marqit.se/tip-pack.html</loc></url>
-<url><loc>https://marqit.se/yellow-refill.html</loc></url>
-<url><loc>https://marqit.se/tips.html</loc></url>
-<url><loc>https://marqit.se/specs.html</loc></url>
-<url><loc>https://marqit.se/download.html</loc></url>
-<url><loc>https://marqit.se/waitlist.html</loc></url>
-<url><loc>https://marqit.se/privacy.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://marqit.se/</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/"/></url>
+<url><loc>https://marqit.se/sv/</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/"/></url>
+<url><loc>https://marqit.se/overview.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/overview.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/overview.html"/></url>
+<url><loc>https://marqit.se/sv/overview.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/overview.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/overview.html"/></url>
+<url><loc>https://marqit.se/products.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/products.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/products.html"/></url>
+<url><loc>https://marqit.se/sv/products.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/products.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/products.html"/></url>
+<url><loc>https://marqit.se/pen.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/pen.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/pen.html"/></url>
+<url><loc>https://marqit.se/sv/pen.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/pen.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/pen.html"/></url>
+<url><loc>https://marqit.se/tip-pack.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/tip-pack.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/tip-pack.html"/></url>
+<url><loc>https://marqit.se/sv/tip-pack.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/tip-pack.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/tip-pack.html"/></url>
+<url><loc>https://marqit.se/yellow-refill.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/yellow-refill.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/yellow-refill.html"/></url>
+<url><loc>https://marqit.se/sv/yellow-refill.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/yellow-refill.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/yellow-refill.html"/></url>
+<url><loc>https://marqit.se/tips.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/tips.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/tips.html"/></url>
+<url><loc>https://marqit.se/sv/tips.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/tips.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/tips.html"/></url>
+<url><loc>https://marqit.se/specs.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/specs.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/specs.html"/></url>
+<url><loc>https://marqit.se/sv/specs.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/specs.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/specs.html"/></url>
+<url><loc>https://marqit.se/download.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/download.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/download.html"/></url>
+<url><loc>https://marqit.se/sv/download.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/download.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/download.html"/></url>
+<url><loc>https://marqit.se/waitlist.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/waitlist.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/waitlist.html"/></url>
+<url><loc>https://marqit.se/sv/waitlist.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/waitlist.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/waitlist.html"/></url>
+<url><loc>https://marqit.se/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/privacy.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/privacy.html"/></url>
+<url><loc>https://marqit.se/sv/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marqit.se/privacy.html"/><xhtml:link rel="alternate" hreflang="sv" href="https://marqit.se/sv/privacy.html"/></url>
 </urlset>

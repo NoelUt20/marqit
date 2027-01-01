@@ -90,23 +90,61 @@ if (location.hostname === 'marqit.se' && /\.html$/.test(location.pathname)) {
   var sheet = document.querySelector('.sheet');
   if (sheet) (function () {
     var mark = sheet.querySelector('mark'), tool = document.getElementById('dp'), note = document.getElementById('dn');
+    /* The stroke runs on its own clock, not on the scroll, so it is never faster than a hand.
+       STROKE: ms for the whole passage. LIFT: ms to move the pen to the next line. */
+    var STROKE = 4800, LIFT = 450, p = calm ? 1 : 0, lifted = 0, turn = 0, running = 0;
+    function smooth(t) { return t * t * (3 - 2 * t); }
     function draw() {
-      var box = sheet.getBoundingClientRect(), r = mark.getClientRects(), h = window.innerHeight, whole = 0, i;
-      var p = calm ? 1 : Math.max(0, Math.min(1, (h * 0.8 - r[0].top) / (h * 0.3)));
+      var box = sheet.getBoundingClientRect(), r = mark.getClientRects(), whole = 0, i;
       for (i = 0; i < r.length; i++) whole += r[i].width;
       var left = p * whole;
-      for (i = 0; i < r.length - 1 && left > r[i].width; i++) left -= r[i].width;
+      for (i = 0; i < r.length - 1 && left > r[i].width + 0.01; i++) left -= r[i].width;
       mark.style.backgroundSize = p * 100 + '% 84%';
-      note.classList.toggle('off', p < 0.99);
       /* the pen's tip sits at 0.3% / 50% of its picture */
-      var x = r[i].left - box.left + Math.min(left, r[i].width) - tool.offsetWidth * 0.003;
-      var y = r[i].top - box.top + r[i].height * 0.55 - tool.offsetHeight * 0.5 - (p > 0 && p < 1 ? 0 : 10);
+      var x = r[i].left + Math.min(left, r[i].width), y = r[i].top + r[i].height * 0.55;
+      if (turn && r[i + 1]) {
+        x += (r[i + 1].left - x) * smooth(turn);
+        y += (r[i + 1].top - r[i].top) * smooth(turn);
+      }
+      x -= box.left + tool.offsetWidth * 0.003;
+      y -= box.top + tool.offsetHeight * 0.5 + 10 * lifted;
       /* lean the pen upright enough to stay clear of the note beside the page */
       var room = Math.max(0, box.width + 4 - x) / tool.offsetWidth;
       var lean = Math.max(62, Math.min(88, Math.acos(Math.min(1, room)) * 57.3));
       tool.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + lean + 'deg)';
     }
-    window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true });
+    function rest() { running = 0; p = turn = 0; lifted = 1; note.classList.add('off'); draw(); }
+    function play() {
+      var me = running = Date.now() + Math.random(), start = 0;
+      requestAnimationFrame(function step(now) {
+        if (running !== me) return;
+        start = start || now + 500;
+        var t = Math.max(0, now - start), r = mark.getClientRects(), whole = 0, before = 0, i, len;
+        for (i = 0; i < r.length; i++) whole += r[i].width;
+        lifted = t > 0 ? 0 : 1; turn = 0; p = 1;
+        for (i = 0; i < r.length; i++) {
+          len = STROKE * r[i].width / whole;
+          if (t < len) { p = (before + r[i].width * t / len) / whole; break; }
+          t -= len; before += r[i].width;
+          if (i < r.length - 1) {
+            if (t < LIFT) { p = before / whole; turn = t / LIFT; lifted = Math.sin(Math.PI * turn); break; }
+            t -= LIFT;
+          }
+        }
+        if (i === r.length) lifted = Math.min(1, t / 200);
+        draw();
+        if (i < r.length || t < 350) requestAnimationFrame(step);
+        else note.classList.remove('off');
+      });
+    }
+    if (!calm && 'IntersectionObserver' in window) {
+      rest();
+      /* start when the passage is well in view; start over only after it has been out of sight */
+      new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && !running) play(); }, { rootMargin: '0px 0px -25% 0px', threshold: 1 }).observe(mark);
+      /* someone who scrolls past the passage and lands on the note still gets the note */
+      new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && !running && mark.getBoundingClientRect().top < 72) play(); }, { threshold: [0, 1] }).observe(note);
+      new IntersectionObserver(function (e) { if (!e[e.length - 1].isIntersecting && running) rest(); }).observe(sheet.parentNode);
+    } else { p = 1; lifted = 1; }
     window.addEventListener('resize', draw);
     window.addEventListener('load', draw);
     if (document.fonts) document.fonts.ready.then(draw);
